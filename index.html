@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Логічна гра "Коні" - Шахова головоломка</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    /></head
+  >р
+  <body>
+    <div class="game-container">
+      <header class="header">
+        <h1>Логічна гра "Коні"</h1>
+        <p class="subtitle">
+          Розташуйте коней так, щоб кожен атакував рівно двох інших
+        </p>
+      </header>
+
+      <div class="stats-panel">
+        <div class="stat-item">
+          <span class="stat-label">Поставлено коней:</span>
+          <span
+            class="stat-value"
+            id="knight-count"
+            >0</span
+          >
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Мета:</span>
+          <span class="stat-value highlight">16</span>
+        </div>
+      </div>
+
+      <div class="board-wrapper">
+        <div
+          class="attack-lines"
+          id="attack-lines"
+        ></div>
+        <div
+          class="board"
+          id="board"
+        ></div>
+      </div>
+
+      <div class="controls">
+        <button
+          class="btn btn-primary"
+          id="btn-check"
+        >
+          <span class="btn-icon">✓</span>
+          Перевірити рішення
+        </button>
+        <button
+          class="btn btn-secondary"
+          id="btn-solution"
+        >
+          <span class="btn-icon">💡</span>
+          Показати рішення
+        </button>
+        <button
+          class="btn btn-outline"
+          id="btn-clear"
+        >
+          <span class="btn-icon">🗑️</span>
+          Очистити
+        </button>
+      </div>
+
+      <div class="rules">
+        <h3>Правила гри</h3>
+        <ul>
+          <li>Натисніть на клітинку, щоб поставити або прибрати коня</li>
+          <li>
+            Кінь ходить буквою «Г»: 2 клітинки в одному напрямку і 1
+            перпендикулярно
+          </li>
+          <li>
+            Кожен кінь повинен атакувати <strong>рівно двох</strong> інших коней
+          </li>
+          <li>
+            <span class="status-red">Червоний кінь</span> — умова не виконується
+          </li>
+          <li>
+            <span class="status-green">Зелений кінь</span> — умова виконується
+          </li>
+        </ul>
+      </div>
+
+      <div
+        class="message-overlay"
+        id="message-overlay"
+      >
+        <div class="message-box">
+          <div class="message-icon">🎉</div>
+          <h2 class="message-title">Вітаємо!</h2>
+          <p
+            class="message-text"
+            id="message-text"
+          ></p>
+          <button
+            class="btn btn-primary"
+            id="btn-close-message"
+          >
+            Грати знову
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script
+      type="module"
+      src="./main.js"
+    ></script>
+  </body>
+</html>
